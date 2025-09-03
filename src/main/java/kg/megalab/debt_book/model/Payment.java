@@ -20,6 +20,6 @@ public class Payment {
     @ManyToOne
     @JoinColumn(name = "debt_id", nullable = false)
     Debt debt;
-    
+
 
 }

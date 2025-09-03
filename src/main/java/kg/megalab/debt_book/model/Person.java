@@ -14,5 +14,6 @@ public class Person {
             @GeneratedValue
     Long id;
     String name;
+    @Column(unique = true)
     String phoneNumber;
 }
