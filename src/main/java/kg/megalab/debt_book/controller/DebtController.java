@@ -8,10 +8,7 @@ import kg.megalab.debt_book.dto.DebtDto;
 import kg.megalab.debt_book.service.DebtService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/debt")
@@ -30,5 +27,13 @@ public class DebtController {
     public ResponseEntity<?> createDebt(@RequestBody DebtCreateDto debtCreateDto){
         DebtDto debtDto = debtService.createDebt(debtCreateDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(debtDto);
+    }
+
+    @GetMapping("/{debtId}")
+    @Operation(summary = "Получить объект DebtDto по ID долга")
+    @ApiResponse(responseCode = "404", description = "Долг не найден")
+    public ResponseEntity<?> getDebtById(@PathVariable Long debtId){
+        DebtDto debtDto = debtService.findDebtDtoById(debtId);
+        return ResponseEntity.ok(debtDto);
     }
 }

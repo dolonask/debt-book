@@ -2,6 +2,7 @@ package kg.megalab.debt_book.service.impl;
 
 import kg.megalab.debt_book.dto.DebtCreateDto;
 import kg.megalab.debt_book.dto.DebtDto;
+import kg.megalab.debt_book.exception.DebtNotFoundException;
 import kg.megalab.debt_book.mapper.DebtMapper;
 import kg.megalab.debt_book.model.Debt;
 import kg.megalab.debt_book.model.Person;
@@ -40,6 +41,12 @@ public class DebtServiceImpl implements DebtService {
         debt.setRemainingAmount(debt.getAmount());
 
         debt = debtRepo.save(debt);
+        return debtMapper.debtToDebtDto(debt);
+    }
+
+    @Override
+    public DebtDto findDebtDtoById(Long debtId) {
+        Debt debt = debtRepo.findById(debtId).orElseThrow(DebtNotFoundException::new);
         return debtMapper.debtToDebtDto(debt);
     }
 

@@ -5,4 +5,6 @@ import kg.megalab.debt_book.dto.DebtDto;
 
 public interface DebtService {
     DebtDto createDebt(DebtCreateDto debtCreateDto);
+
+    DebtDto findDebtDtoById(Long debtId);
 }
