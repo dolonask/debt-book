@@ -11,7 +11,9 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class PersonServiceImpl implements PersonService {
@@ -50,13 +52,20 @@ public class PersonServiceImpl implements PersonService {
     }
 
     @Override
-    public List<Person> findBorrowerAndLenderByIds(Long borrowId, Long lenderId) {
-        List<Person> people = personRepo.findBorrowerAndLenderByIds(List.of(borrowId, lenderId));
+    public Map<String, Person> findBorrowerAndLenderByIds(Long borrowId, Long lenderId) {
 
-        if (people.size() != 2)
-            throw new RuntimeException("Не найдены либо borrower, либо lender");
+        //List<Person> people = personRepo.findBorrowerAndLenderByIds(List.of(borrowId, lenderId));
 
-        return people;
+//        if (people.size() != 2)
+//            throw new RuntimeException("Не найдены либо borrower, либо lender");
+
+        Person borrower = personRepo.findById(borrowId).orElseThrow(PersonNotFoundException::new);
+        Person lender = personRepo.findById(lenderId).orElseThrow(PersonNotFoundException::new);
+
+        Map<String, Person> map = new HashMap<>();
+        map.put("borrower", borrower);
+        map.put("lender", lender);
+        return map;
 
     }
 }

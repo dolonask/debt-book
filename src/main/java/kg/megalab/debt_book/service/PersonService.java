@@ -5,6 +5,7 @@ import kg.megalab.debt_book.dto.PersonDto;
 import kg.megalab.debt_book.model.Person;
 
 import java.util.List;
+import java.util.Map;
 
 public interface PersonService {
     @Valid PersonDto registerPerson(@Valid PersonDto personDto);
@@ -13,5 +14,5 @@ public interface PersonService {
 
     List<PersonDto> findPersonDtos(int pageNo, int pageSize);
 
-    List<Person> findBorrowerAndLenderByIds(Long borrowId, Long lenderId);
+    Map<String, Person> findBorrowerAndLenderByIds(Long borrowId, Long lenderId);
 }

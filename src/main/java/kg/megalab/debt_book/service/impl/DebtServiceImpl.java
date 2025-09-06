@@ -9,10 +9,13 @@ import kg.megalab.debt_book.model.Person;
 import kg.megalab.debt_book.repo.DebtRepo;
 import kg.megalab.debt_book.service.DebtService;
 import kg.megalab.debt_book.service.PersonService;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class DebtServiceImpl implements DebtService {
@@ -31,12 +34,12 @@ public class DebtServiceImpl implements DebtService {
     @Override
     public DebtDto createDebt(DebtCreateDto debtCreateDto) {
 
-        List<Person> people = personService.findBorrowerAndLenderByIds(debtCreateDto.getBorrowId(), debtCreateDto.getLenderId());
+        Map<String, Person> people = personService.findBorrowerAndLenderByIds(debtCreateDto.getBorrowId(), debtCreateDto.getLenderId());
 
         Debt debt = new Debt();
         debt.setBorrowDate(LocalDateTime.now());
-        debt.setBorrower(people.get(0));
-        debt.setLender(people.get(1));
+        debt.setBorrower(people.get("borrower"));
+        debt.setLender(people.get("lender"));
         debt.setAmount(debtCreateDto.getAmount());
         debt.setRemainingAmount(debt.getAmount());
 
@@ -48,6 +51,13 @@ public class DebtServiceImpl implements DebtService {
     public DebtDto findDebtDtoById(Long debtId) {
         Debt debt = debtRepo.findById(debtId).orElseThrow(DebtNotFoundException::new);
         return debtMapper.debtToDebtDto(debt);
+    }
+
+    @Override
+    public List<DebtDto> findDebtDtosOrderByBorrowerAndBorrowDate(int pageNo, int pageSize) {
+        Pageable pageable = PageRequest.of(pageNo, pageSize);
+        List<Debt> debts = debtRepo.findAllByOrderByBorrowerBorrowDate(pageable);
+        return debtMapper.debtsToDebtDtos(debts);
     }
 
 
