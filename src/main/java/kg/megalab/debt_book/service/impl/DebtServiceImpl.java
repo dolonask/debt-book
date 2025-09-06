@@ -1,0 +1,47 @@
+package kg.megalab.debt_book.service.impl;
+
+import kg.megalab.debt_book.dto.DebtCreateDto;
+import kg.megalab.debt_book.dto.DebtDto;
+import kg.megalab.debt_book.mapper.DebtMapper;
+import kg.megalab.debt_book.model.Debt;
+import kg.megalab.debt_book.model.Person;
+import kg.megalab.debt_book.repo.DebtRepo;
+import kg.megalab.debt_book.service.DebtService;
+import kg.megalab.debt_book.service.PersonService;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Service
+public class DebtServiceImpl implements DebtService {
+
+    private final DebtRepo debtRepo;
+    private final PersonService personService;
+    private final DebtMapper debtMapper;
+
+
+    public DebtServiceImpl(DebtRepo debtRepo, PersonService personService) {
+        this.debtRepo = debtRepo;
+        this.personService = personService;
+        this.debtMapper = DebtMapper.INSTANCE;
+    }
+
+    @Override
+    public DebtDto createDebt(DebtCreateDto debtCreateDto) {
+
+        List<Person> people = personService.findBorrowerAndLenderByIds(debtCreateDto.getBorrowId(), debtCreateDto.getLenderId());
+
+        Debt debt = new Debt();
+        debt.setBorrowDate(LocalDateTime.now());
+        debt.setBorrower(people.get(0));
+        debt.setLender(people.get(1));
+        debt.setAmount(debtCreateDto.getAmount());
+        debt.setRemainingAmount(debt.getAmount());
+
+        debt = debtRepo.save(debt);
+        return debtMapper.debtToDebtDto(debt);
+    }
+
+
+}

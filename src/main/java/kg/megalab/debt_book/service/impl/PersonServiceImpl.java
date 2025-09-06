@@ -48,4 +48,15 @@ public class PersonServiceImpl implements PersonService {
         List<Person> persons = personRepo.findAll(pageable).toList();
         return personMapper.personsToPersonDtos(persons);
     }
+
+    @Override
+    public List<Person> findBorrowerAndLenderByIds(Long borrowId, Long lenderId) {
+        List<Person> people = personRepo.findBorrowerAndLenderByIds(List.of(borrowId, lenderId));
+
+        if (people.size() != 2)
+            throw new RuntimeException("Не найдены либо borrower, либо lender");
+
+        return people;
+
+    }
 }

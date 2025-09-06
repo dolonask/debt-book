@@ -1,0 +1,34 @@
+package kg.megalab.debt_book.controller;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import kg.megalab.debt_book.dto.DebtCreateDto;
+import kg.megalab.debt_book.dto.DebtDto;
+import kg.megalab.debt_book.service.DebtService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/debt")
+@Tag(name = "Debt Controller", description = "Управление долгами!")
+public class DebtController {
+
+    private final DebtService debtService;
+
+    public DebtController(DebtService debtService) {
+        this.debtService = debtService;
+    }
+
+    @Operation(summary = "Создание долга", description = "Создается запись долга между получателем и дарителем. ")
+    @ApiResponse(responseCode = "201", description = "Запись успшено создана!")
+    @PostMapping
+    public ResponseEntity<?> createDebt(@RequestBody DebtCreateDto debtCreateDto){
+        DebtDto debtDto = debtService.createDebt(debtCreateDto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(debtDto);
+    }
+}
