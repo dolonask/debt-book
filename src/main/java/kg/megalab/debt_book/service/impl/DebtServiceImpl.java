@@ -49,7 +49,7 @@ public class DebtServiceImpl implements DebtService {
 
     @Override
     public DebtDto findDebtDtoById(Long debtId) {
-        Debt debt = debtRepo.findById(debtId).orElseThrow(DebtNotFoundException::new);
+        Debt debt = findDebtById(debtId);
         return debtMapper.debtToDebtDto(debt);
     }
 
@@ -58,6 +58,16 @@ public class DebtServiceImpl implements DebtService {
         Pageable pageable = PageRequest.of(pageNo, pageSize);
         List<Debt> debts = debtRepo.findAllByOrderByBorrowerBorrowDate(pageable);
         return debtMapper.debtsToDebtDtos(debts);
+    }
+
+    @Override
+    public Debt findDebtById(Long debtId) {
+        return debtRepo.findById(debtId).orElseThrow(DebtNotFoundException::new);
+    }
+
+    @Override
+    public void save(Debt debt) {
+        debtRepo.save(debt);
     }
 
 
